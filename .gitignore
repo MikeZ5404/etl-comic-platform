@@ -1,0 +1,20 @@
+# Carpetas ocultas y configuraciones locales de Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Archivos temporales y de caché de BIDS / SSDT
+*.cache
+*.tmp
+*.log
+*.bidsHelper.user
+
+# Carpetas de compilación (Resultados del Build)
+bin/
+obj/
+
+# Copias de seguridad automáticas que genera SSIS (no ensucian el repo)
+Backup*/
+*.bak
+*~*.dtsx

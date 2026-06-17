@@ -1,0 +1,2142 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/16/2026 7:03:36 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-L4UEBS8"
+  DTS:CreatorName="DESKTOP-L4UEBS8\MIKE"
+  DTS:DTSID="{57DDA56A-6D92-4290-A484-A900046D16DF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="16394"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{CC47B989-30F1-4951-A527-98A4C625C256}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{451A71C2-911F-49F6-8983-90A0DF4BB599}"
+      DTS:ObjectName="DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-L4UEBS8\MIKE_SQL;Initial Catalog=ComicPlatform_DWH;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{451A71C2-911F-49F6-8983-90A0DF4BB599}DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A400ACCE-D8A3-4A1C-A6D1-F6921567E72B}"
+      DTS:ObjectName="DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-L4UEBS8\MIKE_SQL;Initial Catalog=ComicPlatform_OLTP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{A400ACCE-D8A3-4A1C-A6D1-F6921567E72B}DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Cargar_DimObra"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D78DED06-C5AA-47AF-BE0E-24AF25C51DE2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Cargar_DimObra"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DEST_Cargar_DimObra"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_Obra]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[ID_Obra_NK]"
+                      cachedDataType="i4"
+                      cachedName="ID_Obra_NK"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[ID_Obra_NK]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[ID_Obra_NK]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[Titulo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="Titulo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Titulo_Obra]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Titulo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[Genero]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Genero"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Genero_Principal]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Genero]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[Estado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Estado_Publicacion]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[Nombre_Seudonimo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Nombre_Seudonimo"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Autor]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nombre_Seudonimo]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].Columns[Nacionalidad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Nacionalidad"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Nacionalidad_Autor]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nacionalidad]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Obra_SK]"
+                      dataType="i4"
+                      name="Obra_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[ID_Obra_NK]"
+                      dataType="i4"
+                      name="ID_Obra_NK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Titulo_Obra]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Titulo_Obra" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Genero_Principal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Genero_Principal" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Estado_Publicacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Estado_Publicacion" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Autor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Nombre_Autor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input].ExternalColumns[Nacionalidad_Autor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nacionalidad_Autor" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Extraer_ObraAutor"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    o.ID_Obra AS ID_Obra_NK, 
+    o.Titulo, 
+    ISNULL(o.Genero_Principal, 'Sin Genero') AS Genero, 
+    ISNULL(o.Estado, 'Desconocido') AS Estado,
+    a.Nombre_Seudonimo, 
+    ISNULL(a.Nacionalidad, 'No Especificado') AS Nacionalidad
+FROM Obra o
+INNER JOIN Autor a ON o.ID_Autor = a.ID_Autor</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[ID_Obra_NK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[ID_Obra_NK]"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[ID_Obra_NK]"
+                      name="ID_Obra_NK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Titulo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Titulo]"
+                      length="150"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Titulo]"
+                      name="Titulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Genero]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Genero]"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Genero]"
+                      name="Genero"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="30"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nombre_Seudonimo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Seudonimo]"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nombre_Seudonimo]"
+                      name="Nombre_Seudonimo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nacionalidad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Nacionalidad]"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].Columns[Nacionalidad]"
+                      name="Nacionalidad"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[ID_Obra_NK]"
+                      dataType="i4"
+                      name="ID_Obra_NK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Titulo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Titulo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Genero]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Genero" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Seudonimo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Nombre_Seudonimo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output].ExternalColumns[Nacionalidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nacionalidad" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ID_Obra_NK]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ID_Obra_NK]"
+                      name="ID_Obra_NK" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Titulo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Titulo]"
+                      name="Titulo" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Genero]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Genero]"
+                      name="Genero" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Nombre_Seudonimo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Nombre_Seudonimo]"
+                      name="Nombre_Seudonimo" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Nacionalidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[Nacionalidad]"
+                      name="Nacionalidad" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Cargar_DimObra.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Cargar_DimUsuario"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F4C3EE46-78BD-4B65-9027-8B8C6DD6BAA7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Cargar_DimUsuario"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER_Concatenar_Nombres"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input].Columns[Nombres]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Nombres"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Nombres]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input].Columns[Apellidos]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Apellidos"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Apellidos]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Output].Columns[Nombres_Completos]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Output].Columns[Nombres_Completos]"
+                      name="Nombres_Completos"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,200,1252)(#{Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Nombres]} + " " + #{Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Apellidos]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,200,1252)(Nombres + " " + Apellidos)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DEST_Cargar_DimUsuario"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Dim_Usuario]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].Columns[Correo_Electronico]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Correo_Electronico"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Correo_Electronico]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Correo_Electronico]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].Columns[Pais_Origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Pais_Origen"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Pais_Origen]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Pais_Origen]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].Columns[Nombres_Completos]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Nombres_Completos"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Nombres_Completos]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Output].Columns[Nombres_Completos]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].Columns[ID_Usuario]"
+                      cachedDataType="i4"
+                      cachedName="ID_Usuario"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[ID_Usuario_NK]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[ID_Usuario]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Usuario_SK]"
+                      dataType="i4"
+                      name="Usuario_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[ID_Usuario_NK]"
+                      dataType="i4"
+                      name="ID_Usuario_NK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Nombres_Completos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Nombres_Completos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Correo_Electronico]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Correo_Electronico" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Pais_Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Pais_Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input].ExternalColumns[Rango_Antiguedad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Rango_Antiguedad" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Extraer_Usuario"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Usuario]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[ID_Usuario]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[ID_Usuario]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[ID_Usuario]"
+                      name="ID_Usuario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Nombres]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Nombres]"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Nombres]"
+                      name="Nombres"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Apellidos]"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Apellidos]"
+                      name="Apellidos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Correo_Electronico]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Correo_Electronico]"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Correo_Electronico]"
+                      name="Correo_Electronico"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      length="15"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Telefono]"
+                      name="Telefono"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Pais_Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Pais_Origen]"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Pais_Origen]"
+                      name="Pais_Origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Fecha_Registro]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Fecha_Registro]"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].Columns[Fecha_Registro]"
+                      name="Fecha_Registro"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[ID_Usuario]"
+                      dataType="i4"
+                      name="ID_Usuario" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Nombres]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Nombres" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Apellidos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Correo_Electronico]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Correo_Electronico" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Telefono" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Pais_Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Pais_Origen" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output].ExternalColumns[Fecha_Registro]"
+                      dataType="dbDate"
+                      name="Fecha_Registro" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ID_Usuario]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ID_Usuario]"
+                      name="ID_Usuario" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Nombres]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Nombres]"
+                      name="Nombres" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Apellidos]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Apellidos]"
+                      name="Apellidos" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Correo_Electronico]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Correo_Electronico]"
+                      name="Correo_Electronico" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Telefono]"
+                      name="Telefono" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Pais_Origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Pais_Origen]"
+                      name="Pais_Origen" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Fecha_Registro]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[Fecha_Registro]"
+                      name="Fecha_Registro" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Cargar_DimUsuario.Paths[Derived Column Output]"
+              endId="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Cargar_DimUsuario.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Cargar_FactLecturas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F913C290-D51C-44F3-B909-974A9EEB7928}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Cargar_FactLecturas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DEST_Cargar_FactLecturas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Fact_Consumo_Lecturas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].Columns[Tiempo_SK]"
+                      cachedDataType="i4"
+                      cachedName="Tiempo_SK"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Tiempo_SK]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Tiempo_SK]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].Columns[Usuario_SK]"
+                      cachedDataType="i4"
+                      cachedName="Usuario_SK"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Usuario_SK]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Match Output].Columns[Usuario_SK]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].Columns[Monedas_Gastadas]"
+                      cachedDataType="i4"
+                      cachedName="Monedas_Gastadas"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Total_Monedas_Gastadas]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Monedas_Gastadas]" />
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].Columns[Obra_SK]"
+                      cachedDataType="i4"
+                      cachedName="Obra_SK"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Obra_SK]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Match Output].Columns[Obra_SK]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Tiempo_SK]"
+                      dataType="i4"
+                      name="Tiempo_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Usuario_SK]"
+                      dataType="i4"
+                      name="Usuario_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Obra_SK]"
+                      dataType="i4"
+                      name="Obra_SK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Total_Monedas_Gastadas]"
+                      dataType="i4"
+                      name="Total_Monedas_Gastadas" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad_Capitulos_Leidos]"
+                      dataType="i4"
+                      name="Cantidad_Capitulos_Leidos" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP_Buscar_ObraSK"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT c.ID_Capitulo, d.Obra_SK FROM ComicPlatform_OLTP.dbo.Capitulo c INNER JOIN ComicPlatform_DWH.dbo.Dim_Obra d ON c.ID_Obra = d.ID_Obra_NK</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT c.ID_Capitulo, d.Obra_SK FROM ComicPlatform_OLTP.dbo.Capitulo c INNER JOIN ComicPlatform_DWH.dbo.Dim_Obra d ON c.ID_Obra = d.ID_Obra_NK) [refTable]
+where [refTable].[ID_Capitulo] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_Capitulo" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Obra_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Capitulo]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input].Columns[ID_Capitulo]"
+                      cachedDataType="i4"
+                      cachedName="ID_Capitulo"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Capitulo]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_Capitulo</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Match Output].Columns[Obra_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Match Output].Columns[Obra_SK]"
+                      name="Obra_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Obra_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP_Buscar_UsuarioSK"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Dim_Usuario]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Dim_Usuario]) [refTable]
+where [refTable].[ID_Usuario_NK] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Usuario_SK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ID_Usuario_NK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Nombres_Completos" dataType="DT_STR" length="200" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Correo_Electronico" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Pais_Origen" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Rango_Antiguedad" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Usuario]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input].Columns[ID_Usuario]"
+                      cachedDataType="i4"
+                      cachedName="ID_Usuario"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Usuario]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ID_Usuario_NK</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Match Output].Columns[Usuario_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Match Output].Columns[Usuario_SK]"
+                      name="Usuario_SK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Usuario_SK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC_Extraer_Desbloqueos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    ID_Usuario, 
+    ID_Capitulo, 
+    Monedas_Gastadas,
+    CAST(CONVERT(VARCHAR(8), Fecha_Hora_Lectura, 112) AS INT) AS Tiempo_SK
+FROM Desbloqueo_Lectura</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-L4UEBS8\MIKE_SQL.ComicPlatform_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Usuario]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[ID_Usuario]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Usuario]"
+                      name="ID_Usuario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Capitulo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[ID_Capitulo]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[ID_Capitulo]"
+                      name="ID_Capitulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Monedas_Gastadas]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[Monedas_Gastadas]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Monedas_Gastadas]"
+                      name="Monedas_Gastadas"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Tiempo_SK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[Tiempo_SK]"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].Columns[Tiempo_SK]"
+                      name="Tiempo_SK"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[ID_Usuario]"
+                      dataType="i4"
+                      name="ID_Usuario" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[ID_Capitulo]"
+                      dataType="i4"
+                      name="ID_Capitulo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[Monedas_Gastadas]"
+                      dataType="i4"
+                      name="Monedas_Gastadas" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output].ExternalColumns[Tiempo_SK]"
+                      dataType="i4"
+                      name="Tiempo_SK" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ID_Usuario]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ID_Usuario]"
+                      name="ID_Usuario" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ID_Capitulo]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ID_Capitulo]"
+                      name="ID_Capitulo" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[Monedas_Gastadas]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[Monedas_Gastadas]"
+                      name="Monedas_Gastadas" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[Tiempo_SK]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[Tiempo_SK]"
+                      name="Tiempo_SK" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Cargar_FactLecturas.Paths[Lookup Match Output]"
+              endId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_FactLecturas.Paths[Lookup Match Output1]"
+              endId="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Cargar_FactLecturas.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{7AE055EC-2617-45D7-91F8-331BEFF53038}"
+      DTS:From="Package\DFT_Cargar_DimObra"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT_Cargar_DimUsuario" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C3CA5CC4-3F12-4E13-A895-7E3CDF7264E7}"
+      DTS:From="Package\DFT_Cargar_DimUsuario"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\DFT_Cargar_FactLecturas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\DFT_Cargar_DimObra"
+          TopLeft="41.6666643901005,36.3999997468789" />
+        <NodeLayout
+          Size="196,41.6"
+          Id="Package\DFT_Cargar_DimUsuario"
+          TopLeft="49.1666639803186,135.199999059836" />
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\DFT_Cargar_FactLecturas"
+          TopLeft="54.1666637071306,220.999998463194" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="133.2666643901,77.999999746879">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.8999995902181,57.1999993129572"
+              Start="0,0"
+              End="13.8999995902181,49.6999993129572">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5999996564786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5999996564786"
+                    Point2="0,28.5999996564786"
+                    Point3="4,28.5999996564786" />
+                  <mssgle:LineSegment
+                    End="9.89999959021813,28.5999996564786" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.89999959021813,28.5999996564786"
+                    Point2="13.8999995902181,28.5999996564786"
+                    Point3="13.8999995902181,32.5999996564786" />
+                  <mssgle:LineSegment
+                    End="13.8999995902181,49.6999993129572" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="151.066663843725,176.799999059836">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.1999994033574"
+              Start="0,0"
+              End="0,36.6999994033574">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.6999994033574" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Cargar_DimObra">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor"
+          TopLeft="20.8333321950502,21.6666665159994" />
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra"
+          TopLeft="64.1666631607548,165.533332182235" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimObra.Paths[OLE DB Source Output]"
+          TopLeft="117.63333219505,63.2666665159994">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="42.1333309657045,102.266665666236"
+              Start="0,0"
+              End="42.1333309657045,94.7666656662358">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.1333328331179" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,47.1333328331179"
+                    Point2="0,51.1333328331179"
+                    Point3="4,51.1333328331179" />
+                  <mssgle:LineSegment
+                    End="38.1333309657045,51.1333328331179" />
+                  <mssgle:CubicBezierSegment
+                    Point1="38.1333309657045,51.1333328331179"
+                    Point2="42.1333309657045,51.1333328331179"
+                    Point3="42.1333309657045,55.1333328331179" />
+                  <mssgle:LineSegment
+                    End="42.1333309657045,94.7666656662358" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="4.95219282660226,56.1333328331179,32.2289453125,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimObra\SRC_Extraer_ObraAutor">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimObra\DEST_Cargar_DimObra">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Cargar_DimUsuario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="181.6,41.6"
+          Id="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario"
+          TopLeft="29.9999995529651,27.9999995827675" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DFT_Cargar_DimUsuario\DER_Concatenar_Nombres"
+          TopLeft="59.9999991059303,155.999997675419" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimUsuario.Paths[OLE DB Source Output]"
+          TopLeft="120.799999552965,69.5999995827675">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.1999995529652,86.3999980926514"
+              Start="0,0"
+              End="43.1999995529652,78.8999980926514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.1999990463257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.1999990463257"
+                    Point2="0,43.1999990463257"
+                    Point3="4,43.1999990463257" />
+                  <mssgle:LineSegment
+                    End="39.1999995529652,43.1999990463257" />
+                  <mssgle:CubicBezierSegment
+                    Point1="39.1999995529652,43.1999990463257"
+                    Point2="43.1999995529652,43.1999990463257"
+                    Point3="43.1999995529652,47.1999990463257" />
+                  <mssgle:LineSegment
+                    End="43.1999995529652,78.8999980926514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="5.19988258898258,48.1999990463257,32.800234375,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario"
+          TopLeft="155.999997675419,284.999995753169" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_DimUsuario.Paths[Derived Column Output]"
+          TopLeft="163.99999910593,197.599997675419">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93.9999985694886,87.3999980777502"
+              Start="0,0"
+              End="93.9999985694886,79.8999980777502">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.6999990388751" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.6999990388751"
+                    Point2="0,43.6999990388751"
+                    Point3="4,43.6999990388751" />
+                  <mssgle:LineSegment
+                    End="89.9999985694886,43.6999990388751" />
+                  <mssgle:CubicBezierSegment
+                    Point1="89.9999985694886,43.6999990388751"
+                    Point2="93.9999985694886,43.6999990388751"
+                    Point3="93.9999985694886,47.6999990388751" />
+                  <mssgle:LineSegment
+                    End="93.9999985694886,79.8999980777502" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="30.5998820972443,48.6999990388751,32.800234375,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimUsuario\SRC_Extraer_Usuario">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_DimUsuario\DEST_Cargar_DimUsuario">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Cargar_FactLecturas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206.4,41.6"
+          Id="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos"
+          TopLeft="33.9999994933605,27.9999995827675" />
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK"
+          TopLeft="46.9999992996454,123.999998152256" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_FactLecturas.Paths[OLE DB Source Output]"
+          TopLeft="140.099999396503,69.5999995827675">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.3999985694886"
+              Start="0,0"
+              End="0,46.8999985694886">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.8999985694886" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-18.84447265625,18.5510735034943,37.6889453125,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK"
+          TopLeft="50.9999992400408,259.999996125698" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_FactLecturas.Paths[Lookup Match Output]"
+          TopLeft="141.799999269843,165.599998152256">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,94.3999979734421"
+              Start="0,0"
+              End="0,86.8999979734421">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,86.8999979734421" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-71.81673828125,37.620897424221,143.6334765625,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="209.6,41.6"
+          Id="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas"
+          TopLeft="409.999993890524,260.999996110797" />
+        <EdgeLayout
+          Id="Package\DFT_Cargar_FactLecturas.Paths[Lookup Match Output1]"
+          TopLeft="230.199999240041,281.299996118248">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="179.799994650483,0"
+              Start="0,0"
+              End="172.299994650483,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="172.299994650483,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="14.3332590439915,5,143.6334765625,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_FactLecturas\SRC_Extraer_Desbloqueos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_FactLecturas\LKP_Buscar_UsuarioSK">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Dim_Usuario]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_FactLecturas\LKP_Buscar_ObraSK">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Cargar_FactLecturas\DEST_Cargar_FactLecturas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
